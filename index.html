@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Currículo | Letícia Christina Novais Dias</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm 16mm 14mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Calibri, "Segoe UI", Arial, Helvetica, sans-serif;
+      background: #eef2f6;
+      color: #1f2937;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra superior de downloads e navegacao */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #1b365d;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #1b365d;
+    }
+
+    .btn-primary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Abas */
+    .tabs-wrap {
+      max-width: 860px;
+      margin: 16px auto 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #1b365d;
+      border-color: #cbd5e1;
+      position: relative;
+      top: 1px;
+    }
+
+    /* Container principal */
+    .container {
+      max-width: 860px;
+      margin: 0 auto 36px auto;
+      padding: 0 16px;
+    }
+
+    .panel {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 8px 8px 8px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* Folha do curriculo */
+    .cv-sheet {
+      padding: 36px 42px;
+      font-size: 10.2pt;
+      line-height: 1.42;
+      color: #1f2937;
+    }
+
+    .cv-header {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #1b365d;
+    }
+
+    .cv-header h1 {
+      font-size: 19pt;
+      font-weight: 700;
+      color: #1b365d;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .cv-headline {
+      font-size: 10.8pt;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .cv-contact {
+      font-size: 9.8pt;
+      color: #374151;
+    }
+
+    .cv-contact a {
+      color: #1b365d;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cv-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .sep {
+      color: #9ca3af;
+      margin: 0 6px;
+    }
+
+    .cv-section {
+      margin-bottom: 14px;
+    }
+
+    .cv-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-section h2 {
+      font-size: 10.4pt;
+      font-weight: 700;
+      color: #1b365d;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .cv-item {
+      margin-bottom: 10px;
+    }
+
+    .cv-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-bottom: 2px;
+    }
+
+    .cv-role {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .cv-company {
+      font-size: 9.8pt;
+      color: #374151;
+    }
+
+    .cv-period {
+      font-size: 9.4pt;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    .cv-sheet ul {
+      padding-left: 18px;
+      margin-top: 3px;
+    }
+
+    .cv-sheet li {
+      margin-bottom: 3px;
+      font-size: 9.8pt;
+    }
+
+    .cv-sheet li:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-line {
+      font-size: 9.8pt;
+      margin-bottom: 3px;
+    }
+
+    .skills-group {
+      margin-bottom: 5px;
+      font-size: 9.8pt;
+    }
+
+    .skills-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-label {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* Painel do guia de vagas e cursos */
+    .guide-body {
+      padding: 28px 34px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #1f2937;
+    }
+
+    .guide-body h2 {
+      font-size: 16px;
+      color: #1b365d;
+      margin: 22px 0 8px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .guide-body h2:first-child {
+      margin-top: 0;
+    }
+
+    .guide-body h3 {
+      font-size: 14.5px;
+      color: #111827;
+      margin: 14px 0 6px 0;
+    }
+
+    .guide-body p {
+      margin-bottom: 8px;
+    }
+
+    .guide-body ul {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .guide-body li {
+      margin-bottom: 5px;
+    }
+
+    .guide-body a {
+      color: #1b365d;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .guide-body a:hover {
+      color: #0f2440;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px 0;
+    }
+
+    .link-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+
+    .link-card-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .link-card-meta {
+      font-size: 12.5px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .link-card a {
+      font-size: 12.5px;
+    }
+
+    .footer-note {
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      padding: 0 16px;
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-note a {
+      color: #334155;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 12px;
+      }
+      .actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .btn {
+        font-size: 12.5px;
+        padding: 8px 10px;
+      }
+      .tabs-wrap, .container {
+        padding: 0 10px;
+      }
+      .cv-sheet {
+        padding: 20px 16px;
+      }
+      .cv-header h1 {
+        font-size: 15.5pt;
+      }
+      .guide-body {
+        padding: 18px 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .topbar, .tabs-wrap, .footer-note, #panel-guia {
+        display: none !important;
+      }
+      .container {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+      #panel-cv {
+        display: block !important;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .cv-sheet {
+        padding: 0;
+        font-size: 10pt;
+        line-height: 1.4;
+      }
+      .cv-contact a {
+        color: #374151;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-title">Letícia Christina Novais Dias</div>
+        <div class="brand-sub">Currículo otimizado para ATS (1 página A4)</div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="./curriculo-leticia-christina.pdf" download="Curriculo-Leticia-Christina-Novais-Dias.pdf">Baixar PDF</a>
+        <a class="btn btn-secondary" href="./curriculo-leticia-christina.docx" download="Curriculo-Leticia-Christina-Novais-Dias.docx">Baixar Word (.docx)</a>
+        <a class="btn btn-secondary" href="./curriculo-leticia-christina.html" target="_blank" rel="noopener">HTML puro</a>
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Imprimir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs-wrap" role="tablist" aria-label="Seções da página">
+    <button class="tab-btn active" id="tab-cv" type="button" role="tab" aria-selected="true" aria-controls="panel-cv" onclick="switchTab('cv')">Currículo</button>
+    <button class="tab-btn" id="tab-guia" type="button" role="tab" aria-selected="false" aria-controls="panel-guia" onclick="switchTab('guia')">Guia de vagas e cursos</button>
+  </div>
+
+  <main class="container">
+    <article class="panel active" id="panel-cv" role="tabpanel" aria-labelledby="tab-cv">
+      <div class="cv-sheet">
+        <header class="cv-header">
+          <h1>LETÍCIA CHRISTINA NOVAIS DIAS</h1>
+          <div class="cv-headline">Auxiliar Administrativo | Rotinas Administrativas e Atendimento</div>
+          <div class="cv-contact">
+            Consolação, São Paulo, SP<span class="sep">|</span><a href="tel:+5511969437195">(11) 96943-7195</a><span class="sep">|</span><a href="mailto:novaisleticiadias@gmail.com">novaisleticiadias@gmail.com</a>
+          </div>
+        </header>
+
+        <section class="cv-section">
+          <h2>Resumo profissional</h2>
+          <p>
+            Profissional com Ensino Médio completo, capacitação pelo programa FMT da ESPRO e experiência prática em atendimento ao cliente, rotinas de gráfica, cobrança telefônica e negociação. Habituada ao registro de informações em sistema, conferência de pedidos e documentos, Pacote Office básico completo, cumprimento de metas diárias e trabalho em equipe sob ritmo intenso. Disponível para atuar como Auxiliar Administrativo ou Jovem Aprendiz Administrativo em São Paulo, apoiando rotinas administrativas, controle de cadastros, organização de arquivos e atendimento ao público.
+          </p>
+        </section>
+
+        <section class="cv-section">
+          <h2>Experiência profissional</h2>
+
+          <div class="cv-item">
+            <div class="cv-item-header">
+              <div>
+                <span class="cv-role">Atendente de Gráfica</span>
+                <span class="cv-company"> | Copiadora Success, São Paulo, SP</span>
+              </div>
+              <span class="cv-period">Set/2026 a Dez/2026</span>
+            </div>
+            <ul>
+              <li>Atendimento presencial e digital a clientes, levantamento de demandas e orientação sobre serviços, formatos e prazos de entrega.</li>
+              <li>Recebimento, conferência e organização de arquivos, pedidos de impressão e retiradas diárias.</li>
+              <li>Apoio às rotinas administrativas de balcão, controle de fila de pedidos e organização do ambiente de atendimento.</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-header">
+              <div>
+                <span class="cv-role">Atuação Promocional e Divulgação Externa</span>
+                <span class="cv-company"> | Ações pontuais, São Paulo, SP</span>
+              </div>
+              <span class="cv-period">Ago/2026 a Out/2026</span>
+            </div>
+            <ul>
+              <li>Abordagem cordial ao público e distribuição de materiais promocionais com cumprimento rigoroso de rotas, pontos e horários.</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-header">
+              <div>
+                <span class="cv-role">Garçonete</span>
+                <span class="cv-company"> | Lanchonete Estrela da Augusta, São Paulo, SP</span>
+              </div>
+              <span class="cv-period">Mai/2026 a Jul/2026</span>
+            </div>
+            <ul>
+              <li>Atendimento direto ao público em ambiente de alto fluxo, com agilidade, cordialidade e resolução rápida de solicitações.</li>
+              <li>Anotação e conferência de pedidos, alinhamento contínuo com a equipe interna e organização do salão em horários de pico.</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-header">
+              <div>
+                <span class="cv-role">Operadora de Telemarketing em Cobrança</span>
+                <span class="cv-company"> | Service Premium, São Paulo, SP</span>
+              </div>
+              <span class="cv-period">Mar/2026 a Abr/2026</span>
+            </div>
+            <ul>
+              <li>Atendimento ativo e receptivo por telefone para cobrança de dívidas, negociação de acordos e regularização de pendências financeiras.</li>
+              <li>Atualização cadastral, registro de ocorrências e controle de histórico de contatos em sistema interno.</li>
+              <li>Acompanhamento de prazos de pagamento, retorno a clientes e cumprimento de metas diárias de atendimento e recuperação.</li>
+              <li>Comunicação clara e cordial para esclarecer dúvidas de cobrança e conduzir negociações até o fechamento de acordos.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2>Formação acadêmica</h2>
+          <div class="edu-line">
+            <span class="cv-role">Ensino Médio Completo</span> | Escola Estadual Maria José, São Paulo, SP | Concluído em 2025
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2>Cursos e qualificações</h2>
+          <div class="edu-line">
+            <span class="cv-role">Curso FMT, Formação para o Mercado de Trabalho</span> | ESPRO
+          </div>
+          <ul>
+            <li>Capacitação em postura profissional, comunicação corporativa, trabalho em equipe e rotinas do ambiente organizacional.</li>
+          </ul>
+        </section>
+
+        <section class="cv-section">
+          <h2>Competências</h2>
+          <div class="skills-group">
+            <span class="skills-label">Rotinas administrativas e atendimento:</span> atendimento ao cliente presencial e telefônico, negociação e cobrança, atualização cadastral, registro de dados em sistema, conferência de pedidos, organização de arquivos e documentos, suporte administrativo.
+          </div>
+          <div class="skills-group">
+            <span class="skills-label">Informática e ferramentas digitais:</span> Pacote Office básico completo, incluindo Word, Excel e PowerPoint; Google Workspace; e-mail; digitação; gestão de redes sociais e ferramentas de inteligência artificial.
+          </div>
+          <div class="skills-group">
+            <span class="skills-label">Perfil profissional:</span> comunicação objetiva, criação de conteúdo digital, cumprimento de prazos e metas, organização, gestão de tempo, atenção aos detalhes e trabalho em equipe.
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <section class="panel" id="panel-guia" role="tabpanel" aria-labelledby="tab-guia">
+      <div class="guide-body">
+        <h2>Portais prioritários para cadastrar o currículo</h2>
+        <p>Aos 19 anos e morando na Consolação (perto da Av. Paulista, Bela Vista e Centro), as portas de entrada mais fortes são <strong>Jovem Aprendiz Administrativo</strong> (14 a 24 anos), <strong>Auxiliar Administrativo</strong> e <strong>Auxiliar de Cobrança</strong>.</p>
+        <div class="link-grid">
+          <div class="link-card">
+            <div class="link-card-title">Jovem Aprendiz (14 a 24 anos)</div>
+            <div class="link-card-meta">Programas em bancos, hospitais e escritórios na Paulista e Centro.</div>
+            <a href="https://portal.ciee.org.br/" target="_blank" rel="noopener">CIEE</a> &middot;
+            <a href="https://www.espro.org.br/" target="_blank" rel="noopener">Espro</a> &middot;
+            <a href="https://www.nube.com.br/" target="_blank" rel="noopener">Nube</a>
+          </div>
+          <div class="link-card">
+            <div class="link-card-title">Portais de vagas ATS</div>
+            <div class="link-card-meta">Envie sempre o arquivo PDF textual ou o Word (.docx).</div>
+            <a href="https://www.vagas.com.br/" target="_blank" rel="noopener">Vagas.com</a> &middot;
+            <a href="https://portal.gupy.io/" target="_blank" rel="noopener">Gupy</a> &middot;
+            <a href="https://www.infojobs.com.br/" target="_blank" rel="noopener">InfoJobs</a> &middot;
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <div class="link-card">
+            <div class="link-card-title">Prefeitura de SP (gratuito)</div>
+            <div class="link-card-meta">Vagas na região central, cursos gratuitos e simulador de entrevistas.</div>
+            <a href="https://cate.prefeitura.sp.gov.br/" target="_blank" rel="noopener">Portal Cate SP</a>
+          </div>
+        </div>
+
+        <h2>Exemplos de vagas na região central e Paulista (Vagas.com)</h2>
+        <p>A disponibilidade muda diariamente, mas estas empresas contratam com frequência para Ensino Médio e Aprendizagem perto da Consolação:</p>
+        <ul>
+          <li><strong>Hospital Sírio-Libanês</strong> (Bela Vista): <a href="https://www.vagas.com.br/vagas/v2844087/assistente-administrativo" target="_blank" rel="noopener">Assistente Administrativo</a></li>
+          <li><strong>Hospital IGESP</strong> (Bela Vista / Paulista): <a href="https://www.vagas.com.br/vagas/v2841530/assistente-administrativo" target="_blank" rel="noopener">Assistente Administrativo</a> e <a href="https://www.vagas.com.br/vagas/v2838239/jovem-aprendiz" target="_blank" rel="noopener">Jovem Aprendiz</a></li>
+          <li><strong>SulAmérica</strong> (Consolação / Paulista): <a href="https://www.vagas.com.br/vagas/v2842371/assistente-administrativo" target="_blank" rel="noopener">Assistente Administrativo</a></li>
+          <li><strong>PAMCARY</strong> (Sé / Centro): <a href="https://www.vagas.com.br/vagas/v2844394/auxiliar-administrativo" target="_blank" rel="noopener">Auxiliar Administrativo</a></li>
+          <li><strong>GRAACC</strong> (Vila Clementino): <a href="https://www.vagas.com.br/vagas/v2844788/auxiliar-administrativo" target="_blank" rel="noopener">Auxiliar Administrativo</a></li>
+          <li><strong>A.C.Camargo Cancer Center</strong> (Liberdade): <a href="https://www.vagas.com.br/vagas/v2841858/jovem-aprendiz-banco-de-talentos" target="_blank" rel="noopener">Jovem Aprendiz</a></li>
+          <li><strong>Nissin Foods do Brasil</strong> (São Paulo): <a href="https://www.vagas.com.br/vagas/v2832050/jovem-aprendiz-administrativo" target="_blank" rel="noopener">Jovem Aprendiz Administrativo</a></li>
+        </ul>
+
+        <h2>Cursos gratuitos rápidos (2 a 4 semanas, online com certificado)</h2>
+        <ul>
+          <li><a href="https://www.ev.org.br/cursos" target="_blank" rel="noopener">Fundação Bradesco (Escola Virtual)</a>: priorizar Excel Básico e Intermediário, Word, Atendimento ao Público e Comunicação Empresarial.</li>
+          <li><a href="https://cursosgratuitos.fgv.br/" target="_blank" rel="noopener">FGV Cursos Gratuitos</a> e <a href="https://loja.sebrae.com.br/cursos/cursos-online" target="_blank" rel="noopener">Sebrae EAD</a>: administração básica, finanças e atendimento.</li>
+          <li><a href="https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/qualificacao-profissional/caminho-digital" target="_blank" rel="noopener">Caminho Digital (MTE)</a> e <a href="https://cate.prefeitura.sp.gov.br/cursos/" target="_blank" rel="noopener">Cursos Cate SP</a>: rotinas administrativas e produtividade.</li>
+          <li><a href="https://www.escolavirtual.gov.br/" target="_blank" rel="noopener">Escola Virtual Gov (EV.G)</a>: curso curto de LGPD, muito valorizado em hospitais, clínicas e escritórios da Paulista.</li>
+        </ul>
+
+        <h2>Formação presencial gratuita perto da Consolação</h2>
+        <ul>
+          <li><strong>Senac SP, Assistente Administrativo (160h):</strong> <a href="https://www.sp.senac.br/cursos-livres/curso-de-assistente-administrativo" target="_blank" rel="noopener">ver curso</a> e <a href="https://www.sp.senac.br/programa-senac-de-gratuidade" target="_blank" rel="noopener">Programa Senac de Gratuidade (PSG)</a> para renda familiar mensal de até 2 salários mínimos por pessoa. Unidades próximas: Senac 24 de Maio (Rua 24 de Maio, 208, República), Senac Aclimação (Rua Pires da Mota, 838) e Senac Tiradentes (Av. Tiradentes, 822).</li>
+          <li><strong>ETEC, Técnico em Administração (1.200h, 3 semestres, gratuito):</strong> <a href="https://www.cps.sp.gov.br/cursos-etec/administracao/" target="_blank" rel="noopener">sobre o curso</a> e <a href="https://vestibulinho.etec.sp.gov.br/home/" target="_blank" rel="noopener">Vestibulinho ETEC</a>. Unidades próximas: Etec Sebrae (Campos Elíseos), Etec São Paulo (Bom Retiro), Etec Santa Ifigênia e Etec Guaracy Silveira (Pinheiros, Linha 4-Amarela).</li>
+        </ul>
+
+        <h2>Licenças e certificações na área administrativa</h2>
+        <p>Vagas de Auxiliar e Assistente Administrativo de nível médio <strong>não exigem licença nem registro em conselho</strong>. O registro de Técnico em Administração no <a href="https://crasp.gov.br/" target="_blank" rel="noopener">CRA-SP</a> só existe após concluir curso técnico e só precisa ser ativado se a vaga exigir legalmente.</p>
+        <p>Os diferenciais práticos que mais aceleram contratação e aumento salarial são: <strong>Excel intermediário</strong> (e futuramente certificação <a href="https://learn.microsoft.com/pt-br/credentials/" target="_blank" rel="noopener">Microsoft Office Specialist</a>), <strong>Departamento Pessoal e eSocial</strong>, <strong>Rotinas Financeiras e Emissão de NF-e</strong> e noções de sistemas <strong>ERP</strong> (Bling, Omie, TOTVS ou SAP).</p>
+
+        <p><a href="./guia-vagas-cursos-leticia.md" download="Guia-Vagas-Cursos-Leticia.md">Baixar este guia completo em Markdown (.md)</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>Arquivos diretos: <a href="./curriculo-leticia-christina.pdf" download>PDF</a> &middot; <a href="./curriculo-leticia-christina.docx" download>DOCX</a> &middot; <a href="./curriculo-leticia-christina.html">HTML</a> &middot; <a href="./guia-vagas-cursos-leticia.md" download>Guia (.md)</a></span>
+    <span>Formato ATS em 1 página A4</span>
+  </footer>
+
+  <script>
+    function switchTab(name) {
+      var isCv = name === 'cv';
+      document.getElementById('tab-cv').classList.toggle('active', isCv);
+      document.getElementById('tab-guia').classList.toggle('active', !isCv);
+      document.getElementById('tab-cv').setAttribute('aria-selected', String(isCv));
+      document.getElementById('tab-guia').setAttribute('aria-selected', String(!isCv));
+      document.getElementById('panel-cv').classList.toggle('active', isCv);
+      document.getElementById('panel-guia').classList.toggle('active', !isCv);
+    }
+  </script>
+</body>
+</html>
